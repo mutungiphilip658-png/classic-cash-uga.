@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic Cash Uganda</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            box-sizing: border-box;
+        }
+        .logo-container {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .logo-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #1a365d, #2f855a);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 18px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h2, h3 {
+            color: #1a365d;
+            text-align: center;
+            margin-top: 5px;
+        }
+        p {
+            color: #4a5568;
+            font-size: 14px;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+            color: #2d3748;
+            font-size: 13px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            background-color: #2f855a;
+            color: white;
+            border: none;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #276749;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .toggle-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .toggle-link a {
+            color: #3182ce;
+            text-decoration: none;
+        }
+        .dashboard-box {
+            background: #edf2f7;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 12px;
+        }
+        .stats-grid {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .stat-card {
+            flex: 1;
+            background: #e2e8f0;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .stat-card h4 {
+            margin: 0;
+            font-size: 12px;
+            color: #4a5568;
+        }
+        .stat-card p {
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            font-weight: bold;
+            color: #2b6cb0;
+        }
+        .package-item {
+            background: #fff;
+            border: 1px solid #cbd5e0;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .package-info h4 {
+            margin: 0;
+            font-size: 14px;
+            color: #1a365d;
+        }
+        .package-info p {
+            margin: 2px 0 0 0;
+            font-size: 12px;
+            text-align: left;
+            color: #2f855a;
+            font-weight: bold;
+        }
+        .package-earnings {
+            font-size: 11px;
+            color: #2b6cb0;
+            margin: 1px 0 0 0;
+            text-align: left;
+            font-weight: bold;
+        }
+        .buy-pkg-btn {
+            width: auto;
+            margin: 0;
+            padding: 8px 12px;
+            font-size: 13px;
+            background-color: #3182ce;
+        }
+        .buy-pkg-btn:hover {
+            background-color: #2b6cb0;
+        }
+        .whatsapp-banner {
+            background: #25d366;
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            margin-top: 12px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .whatsapp-banner a {
+            color: white;
+            text-decoration: underline;
+        }
+        .admin-panel {
+            background: #fff5f5;
+            border: 2px dashed #e53e3e;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 12px;
+        }
+        .admin-table {
+            width: 100%;
+            font-size: 11px;
+            margin-top: 8px;
+            border-collapse: collapse;
+        }
+        .admin-table th, .admin-table td {
+            border: 1px solid #cbd5e0;
+            padding: 6px;
+            text-align: left;
+        }
+        .admin-table th {
+            background: #feb2b2;
+            color: #9b2c2c;
+        }
+        .action-btn-group {
+            display: flex;
+            gap: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Logo Header -->
+        <div class="logo-container">
+            <div class="logo-badge">CLASSIC CASH UGG</div>
+        </div>
+
+        <!-- Auth Screen -->
+        <div id="authScreen">
+            <h2 id="authTitle">Classic Cash Uganda</h2>
+            <p id="authSubtitle">Please log in or create an account to access your financial dashboard.</p>
+
+            <!-- Login Form -->
+            <div id="loginForm">
+                <label>📱 Phone Number or Email</label>
+                <input type="text" id="loginUser" placeholder="Enter your phone or email">
+                
+                <label>🔒 Password</label>
+                <input type="password" id="loginPass" placeholder="Enter your password">
+                
+                <button type="button" onclick="handleLogin()">🔓 Login to Dashboard</button>
+                
+                <div class="toggle-link">
+                    Don't have an account? <a href="#" onclick="toggleAuthMode(true); return false;">Register here</a>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="hidden">
+                <label>👤 Full Name</label>
+                <input type="text" id="regName" placeholder="Enter your full name">
+
+                <label>📱 Phone Number</label>
+                <input type="text" id="regPhone" placeholder="Enter your phone number">
+
+                <label>🔒 Password</label>
+                <input type="password" id="regPass" placeholder="Create a password">
+
+                <button type="button" onclick="handleRegister()">✅ Create Account & Get SubCode</button>
+                
+                <div class="toggle-link">
+                    Already have an account? <a href="#" onclick="toggleAuthMode(false); return false;">Login here</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div id="dashboardScreen" class="hidden">
+            <h2>Financial Dashboard</h2>
+            <p style="margin-top:-5px; font-size:12px;">🆔 SubCode: <span id="displaySubCode" style="font-weight:bold; color:#d69e2e;">CC-0000</span> | 📦 Package: <span id="displayPackageName" style="font-weight:bold; color:#2f855a;">None (Pending Activation)</span></p>
+
+            <div class="dashboard-box" style="background:#e6fffa; border: 1px solid #38b2ac;">
+                <h3 style="margin:0; color:#234e52;">💰 Available Balance</h3>
+                <p style="font-size: 24px; font-weight: bold; color: #2f855a; margin:5px 0;">UGX <span id="balance">0</span></p>
+                <p style="font-size: 11px; color:#2c7a7b; margin:0;">⏳ Account Status: <span id="validityStatus" style="font-weight:bold;">Pending Deposit & Package Purchase</span></p>
+            </div>
+
+            <!-- Deposit Funds Button -->
+            <button type="button" onclick="openDepositModal()" style="background-color: #dd6b20; margin-top:12px; font-size:16px;">💳 Deposit Funds & Send Transaction ID (0794832139)</button>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>📈 Daily Earnings</h4>
+                    <p>UGX <span id="dailyEarnings">0</span></p>
+                </div>
+                <div class="stat-card">
+                    <h4>📊 15-Day Total</h4>
+                    <p>UGX <span id="total15Days">0</span></p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>👥 Referrals</h4>
+                    <p id="refCount">0 Active</p>
+                </div>
+                <div class="stat-card">
+                    <h4>🎁 Ref. Bonuses</h4>
+                    <p>UGX <span id="refBonus">0</span></p>
+                </div>
+            </div>
+
+            <!-- Unique Referral Link Section -->
+            <div class="dashboard-box">
+                <h3 style="font-size:13px; margin-bottom:3px;">🔗 Your Unique Referral Link</h3>
+                <input type="text" id="refLink" readonly style="background: #fff; text-align: center; font-weight: bold; font-size:11px;">
+                <button type="button" onclick="shareReferralLink()" style="background-color: #3182ce; margin-top:8px;">📢 Share Invitation Link</button>
+            </div>
+
+            <!-- Admin Approval Control Panel -->
+            <div id="adminPanelContainer" class="admin-panel hidden">
+                <h3 style="color:#9b2c2c; margin-top:0; font-size:14px;">⚙️ Admin Approval Dashboard (Owner Control)</h3>
+                <p style="font-size:11px; color:#742a2a; text-align:left; margin-bottom:5px;">Instant 1-tap approval or rejection for member deposits and payouts:</p>
+                
+                <!-- Manual Admin Update Form -->
+                <div style="background: #fff; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid #ccc;">
+                    <h4 style="margin-top: 0; color: #333;">🛠️ Manual User Credit</h4>
+                    <input type="text" id="manualPhone" placeholder="Subscriber Phone (e.g. 07...)" style="width: 100%; padding: 8px; margin-bottom: 8px; box-sizing: border-box;">
+                    <select id="manualPackage" style="width: 100%; padding: 8px; margin-bottom: 8px;">
+                        <option value="Bronze">Bronze (UGX 10,000)</option>
+                        <option value="Silver">Silver (UGX 25,000)</option>
+                        <option value="Standard">Standard (UGX 50,000)</option>
+                        <option value="Platinum">Platinum (UGX 100,000)</option>
+                        <option value="Gold">Gold (UGX 150,000)</option>
+                        <option value="VIP">VIP (UGX 300,000)</option>
+                    </select>
+                    <button type="button" onclick="manualApproveUser()" style="width: 100%; background: #28a745; color: white; padding: 10px; border: none; border-radius: 4px; font-weight: bold; margin-top:0;">Credit & Activate User</button>
+                </div>
+                
+                <h4 style="font-size:12px; color:#742a2a; margin:8px 0 3px 0;">Pending Deposit Transactions</h4>
+                <div style="overflow-x:auto;">
+                    <table class="admin-table" id="adminDepositTable">
+                        <tr>
+                            <th>Phone / Pkg</th>
+                            <th>TxID</th>
+                            <th>Action</th>
+                        </tr>
+                    </table>
+                </div>
+
+                <h4 style="font-size:12px; color:#742a2a; margin:10px 0 3px 0;">Pending Withdrawal Requests</h4>
+                <div style="overflow-x:auto;">
+                    <table class="admin-table" id="adminWithdrawTable">
+                        <tr>
+                            <th>User / Payout</th>
+                            <th>Action</th>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Packages Marketplace Section -->
+            <div class="dashboard-box" style="background:#fff; border: 1px solid #cbd5e0;">
+                <h3 style="font-size:14px; margin-top:0; color:#1a365d;">🚀 Buy Investment Packages</h3>
+                
+                <div class="package-item">
+                    <div class="package-info">
+                        <h4>Bronze Package</h4>
+                        <p>Capital: UGX 10,000</p>
+                        <p class="package-earnings">⚡ Daily Return: UGX 1,000</p>
+                    </div>
+                    <button type="button" class="buy-pkg-btn" onclick="buyPackage('Bronze', 10000)">Buy UGX 10k</button>
+                </div>
+
+                <div class="package-item">
+                    <div class="package-info">
+                        <h4>Silver Package</h4>
+                        <p>Capital: UGX 25,000</p>
+                        <p class="package-earnings">⚡ Daily Return: UGX 2,500</p>
+                    </div>
+                    <button type="button" class="buy-pkg-btn" onclick="buyPackage('Silver', 25000)">Buy UGX 25k</button>
+                </div>
+
+                <div class="package-item">
+                    <div class="package-info">
+                        <h4>Standard Package</h4>
+                        <p>Capital: UGX 50,000</p>
+                        <p class="package-earnings">⚡ Daily Return: UGX 5,000</p>
+                    </div>
+                    <button type="button" class="buy-pkg-btn" onclick="buyPackage('Standard', 50000)">Buy UGX 50k</button>
+                </div>
+
+                <div class="package-item">
+                    <div class="package-info">
+                        <h4>Platinum Package</h4>
+                        <p>Capital: UGX 100,000</p>
+                        <p class="package-earnings">⚡ Daily Return: UGX 10,000</p>
+                    </div>
+                    <button type="button" class="buy-pkg-btn" onclick="buyPackage('Platinum', 100000)">Buy UGX 100k</button>
+                </div>
+
+                <div class="package-item">
+                    <div class="package-info">
+                        <h4>Gold Package</h4>
+                        <p>Capital: UGX 150,000</p>
+                        <p class="package-earnings">⚡ Daily Return: UGX 15,000</p>
+                    </div>
+                    <button type="button" class="buy-pkg-btn" onclick="buyPackage('Gold', 150000)">Buy UGX 150k</button>
+                </div>
+
+                <div class="package-item">
+                    <div class="package-info">
+                        <h4>VIP Package</h4>
+                        <p>Capital: UGX 300,000</p>
+                        <p class="package-earnings">⚡ Daily Return: UGX 30,000</p>
+                    </div>
+                    <button type="button" class="buy-pkg-btn" onclick="buyPackage('VIP', 300000)">Buy UGX 300k</button>
+                </div>
+            </div>
+
+            <!-- WhatsApp Group Community Banner -->
+            <div class="whatsapp-banner">
+                💬 Join Official Community: <br>
+                <a href="https://chat.whatsapp.com/Em2fsmUo2uk4MHvU0wJmhP?s=cl&p=a&ilr=4" target="_blank">Classic Cash Uganda WhatsApp Group</a>
+            </div>
+
+            <!-- Withdrawal Section -->
+            <div id="withdrawSection" class="dashboard-box" style="background:#fff5f5; border: 1px solid #fc8181;">
+                <h3 style="font-size:13px; color:#c53030; margin-top:0;">💸 Withdraw Funds</h3>
+                <p style="font-size:11px; color:#742a2a; margin-bottom:5px;" id="withdrawMessage">Request payout approval after earning and investment completion.</p>
+                <input type="text" id="withdrawPhone" placeholder="Enter MTN/Airtel Payout Number">
+                <button type="button" id="withdrawBtn" onclick="handleWithdraw()" style="background-color: #e53e3e; cursor: pointer;">Request Payout Approval</button>
+            </div>
+
+            <button type="button" onclick="handleLogout()" style="background-color: #4a5568; margin-top:12px;">🚪 Logout</button>
+        </div>
+    </div>
+
+    <script>
+        const domainUrl = window.location.origin + window.location.pathname;
+
+        if (!localStorage.getItem('cc_users')) {
+            localStorage.setItem('cc_users', JSON.stringify([]));
+        }
+        if (!localStorage.getItem('cc_deposits')) {
+            localStorage.setItem('cc_deposits', JSON.stringify([]));
+        }
+        if (!localStorage.getItem('cc_withdrawals')) {
+            localStorage.setItem('cc_withdrawals', JSON.stringify([]));
+        }
+
+        function toggleAuthMode(isRegister) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const authTitle = document.getElementById('authTitle');
+            const authSubtitle = document.getElementById('authSubtitle');
+
+            if (isRegister) {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                authTitle.innerText = "Create Account";
+                authSubtitle.innerText = "Register instantly to get your unique subcode and access your dashboard.";
+            } else {
+                registerForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                authTitle.innerText = "Classic Cash Uganda";
+                authSubtitle.innerText = "Please log in or create an account to access your financial dashboard.";
+            }
+        }
+
+        function handleRegister() {
+            const name = document.getElementById('regName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const pass = document.getElementById('regPass').value.trim();
+
+            if (!name || !phone || !pass) {
+                alert('Please fill in all registration fields.');
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem('cc_users'));
+            
+            if (users.some(u => u.phone === phone)) {
+                alert('This phone number is already registered. Please log in.');
+                return;
+            }
+
+            const subCode = "CC-" + Math.floor(100000 + Math.random() * 900000);
+
+            const newUser = {
+                name, phone, pass, subCode, packageText: 'None', packageVal: 0,
+                balance: 0, status: 'Unfunded'
+            };
+            users.push(newUser);
+            localStorage.setItem('cc_users', JSON.stringify(users));
+
+            alert('Account created successfully! Your unique SubCode is: ' + subCode);
+            toggleAuthMode(false);
+        }
+
+        function handleLogin() {
+            const userInput = document.getElementById('loginUser').value.trim();
+            const passInput = document.getElementById('loginPass').value.trim();
+
+            if (!userInput || !passInput) {
+                alert('Please enter your phone/email and password.');
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem('cc_users'));
+            let currentUser = users.find(u => u.phone === userInput || u.subCode === userInput);
+
+            if (!currentUser && userInput === '0794832139') {
+                currentUser = {
+                    name: 'Admin Owner', phone: '0794832139', pass: passInput, subCode: 'CC-ADMIN',
+                    packageText: 'VIP', packageVal: 300000, balance: 1000000, status: 'Approved'
+                };
+                users.push(currentUser);
+                localStorage.setItem('cc_users', JSON.stringify(users));
+            }
+
+            if (!currentUser) {
+                alert('Account not found. Please register first.');
+                return;
+            }
+
+            if (currentUser.pass !== passInput) {
+                alert('Incorrect password.');
+                return;
+            }
+
+            localStorage.setItem('cc_current_phone', currentUser.phone);
+            loadDashboard(currentUser);
+        }
+
+        function loadDashboard(user) {
+            document.getElementById('displaySubCode').innerText = user.subCode;
+            document.getElementById('displayPackageName').innerText = user.packageText;
+
+            let dailyEarn = user.packageVal * 0.10;
+            let total15 = dailyEarn * 15;
+            let effectiveBalance = user.status === 'Approved' ? (user.packageVal + total15) : user.balance;
+
+            document.getElementById('balance').innerText = effectiveBalance.toLocaleString();
+            document.getElementById('dailyEarnings').innerText = dailyEarn.toLocaleString();
+            document.getElementById('total15Days').innerText = total15.toLocaleString();
+            document.getElementById('validityStatus').innerText = user.status === 'Approved' ? "Active (Approved)" : "Pending Deposit & Package Purchase";
+
+            const uniqueRefUrl = domainUrl + "?ref=" + user.subCode;
+            document.getElementById('refLink').value = uniqueRefUrl;
+
+            if (user.phone === '0794832139') {
+                document.getElementById('adminPanelContainer').classList.remove('hidden');
+                renderAdminTables();
+            } else {
+                document.getElementById('adminPanelContainer').classList.add('hidden');
+            }
+
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('dashboardScreen').classList.remove('hidden');
+        }
+
+        function openDepositModal() {
+            const pkg = prompt("Enter Package Name to deposit for (Bronze, Silver, Standard, Platinum, Gold, VIP):", "Gold");
+            if (!pkg) return;
+            const tx = prompt("Send money to 0794832139 and enter your Transaction ID / Confirmation Code:");
+            if (tx) {
+                let currentPhone = localStorage.getItem('cc_current_phone');
+                let deposits = JSON.parse(localStorage.getItem('cc_deposits'));
+                const valMap = { 'Bronze': 10000, 'Silver': 25000, 'Standard': 50000, 'Platinum': 100000, 'Gold': 150000, 'VIP': 300000 };
+                let pVal = valMap[pkg] || 50000;
+                deposits.push({ phone: currentPhone, packageText: pkg, packageVal: pVal, txId: tx, status: 'Pending' });
+                localStorage.setItem('cc_deposits', JSON.stringify(deposits));
+                alert("Deposit transaction submitted to owner (0794832139) for approval!");
+            }
+        }
+
+        function buyPackage(packageName, packagePrice) {
+            const tx = prompt(`To buy ${packageName} (UGX ${packagePrice.toLocaleString()}), send funds to 0794832139.\nEnter Transaction ID:`);
+            if (tx) {
+                let currentPhone = localStorage.getItem('cc_current_phone');
+                let deposits = JSON.parse(localStorage.getItem('cc_deposits'));
+                deposits.push({ phone: currentPhone, packageText: packageName, packageVal: packagePrice, txId: tx, status: 'Pending' });
+                localStorage.setItem('cc_deposits', JSON.stringify(deposits));
+                alert(`Package purchase request for ${packageName} submitted for administrator approval!`);
+            }
+        }
+
+        function handleWithdraw() {
+            const payoutPhone = document.getElementById('withdrawPhone').value.trim();
+            if (!payoutPhone) {
+                alert('Please enter your payout phone number.');
+                return;
+            }
+            let currentPhone = localStorage.getItem('cc_current_phone');
+            let withdrawals = JSON.parse(localStorage.getItem('cc_withdrawals'));
+            withdrawals.push({ phone: currentPhone, payoutPhone, status: 'Pending' });
+            localStorage.setItem('cc_withdrawals', JSON.stringify(withdrawals));
+            alert('Withdrawal payout request submitted to administrator (0794832139) for approval.');
+        }
+
+        function shareReferralLink() {
+            const link = document.getElementById('refLink').value;
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Classic Cash Uganda',
+                    text: 'Join Classic Cash Uganda and earn daily returns!',
+                    url: link,
+                }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(link);
+                alert('Unique referral link copied to clipboard!');
+            }
+        }
+
+        function renderAdminTables() {
+            let deposits = JSON.parse(localStorage.getItem('cc_deposits'));
+            let depTable = document.getElementById('adminDepositTable');
+            depTable.innerHTML = `<tr><th>Phone / Pkg</th><th>TxID</th><th>Action</th></tr>`;
+            
+            let hasPendingDep = false;
+            deposits.forEach((d, index) => {
+                if (d.status === 'Pending') {
+                    hasPendingDep = true;
+                    depTable.innerHTML += `<tr>
+                        <td><b>${d.phone}</b><br><span style="color:#2f855a;">${d.packageText}</span></td>
+                        <td>${d.txId}</td>
+                        <td>
+                            <div class="action-btn-group">
+                                <button type="button" onclick="updateDepositStatus(${index}, 'Approved')" style="padding:4px 6px; font-size:10px; margin:0; background:#2f855a;">✅</button>
+                                <button type="button" onclick="updateDepositStatus(${index}, 'Rejected')" style="padding:4px 6px; font-size:10px; margin:0; background:#e53e3e;">❌</button>
+                            </div>
+                        </td>
+                    </tr>`;
+                }
+            });
+            if (!hasPendingDep) {
+                depTable.innerHTML += `<tr><td colspan="3" style="text-align:center; color:#718096;">No pending deposits.</td></tr>`;
+            }
+
+            let withdrawals = JSON.parse(localStorage.getItem('cc_withdrawals'));
+            let witTable = document.getElementById('adminWithdrawTable');
+            witTable.innerHTML = `<tr><th>User / Payout</th><th>Action</th></tr>`;
+
+            let hasPendingWit = false;
+            withdrawals.forEach((w, index) => {
+                if (w.status === 'Pending') {
+                    hasPendingWit = true;
+                    witTable.innerHTML += `<tr>
+                        <td><b>${w.phone}</b><br><span style="color:#3182ce;">To: ${w.payoutPhone}</span></td>
+                        <td>
+                            <div class="action-btn-group">
+                                <button type="button" onclick="updateWithdrawStatus(${index}, 'Approved')" style="padding:4px 6px; font-size:10px; margin:0; background:#2f855a;">✅</button>
+                                <button type="button" onclick="updateWithdrawStatus(${index}, 'Rejected')" style="padding:4px 6px; font-size:10px; margin:0; background:#e53e3e;">❌</button>
+                            </div>
+                        </td>
+                    </tr>`;
+                }
+            });
+            if (!hasPendingWit) {
+                witTable.innerHTML += `<tr><td colspan="2" style="text-align:center; color:#718096;">No pending withdrawals.</td></tr>`;
+            }
+        }
+
+        function updateDepositStatus(index, newStatus) {
+            let deposits = JSON.parse(localStorage.getItem('cc_deposits'));
+            let targetDep = deposits[index];
+            targetDep.status = newStatus;
+            localStorage.setItem('cc_deposits', JSON.stringify(deposits));
+
+            if (newStatus === 'Approved') {
+                let users = JSON.parse(localStorage.getItem('cc_users'));
+                let user = users.find(u => u.phone === targetDep.phone);
+                if (user) {
+                    user.status = 'Approved';
+                    user.packageText = targetDep.packageText;
+                    user.packageVal = targetDep.packageVal;
+                    localStorage.setItem('cc_users', JSON.stringify(users));
+                }
+                alert('Deposit Approved & Package Activated for ' + targetDep.phone);
+            } else {
+                alert('Deposit Rejected.');
+            }
+            renderAdminTables();
+        }
+
+        function manualApproveUser() {
+            const phone = document.getElementById('manualPhone').value.trim();
+            const packageType = document.getElementById('manualPackage').value;
+
+            if (!phone) {
+                alert("Please enter the subscriber's phone number.");
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem('cc_users')) || [];
+            let user = users.find(u => u.phone === phone);
+
+            if (!user) {
+                alert("User not found in local storage records.");
+                return;
+            }
+
+            const valMap = { 'Bronze': 10000, 'Silver': 25000, 'Standard': 50000, 'Platinum': 100000, 'Gold': 150000, 'VIP': 300000 };
+            let pVal = valMap[packageType] || 50000;
+
+            user.status = 'Approved';
+            user.packageText = packageType;
+            user.packageVal = pVal;
+
+            localStorage.setItem('cc_users', JSON.stringify(users));
+
+            alert(`Success! User ${phone} has been manually approved and activated for the ${packageType} package.`);
+            document.getElementById('manualPhone').value = '';
+            renderAdminTables();
+        }
+
+        function updateWithdrawStatus(index, newStatus) {
+            let withdrawals = JSON.parse(localStorage.getItem('cc_withdrawals'));
+            withdrawals[index].status = newStatus;
+            localStorage.setItem('cc_withdrawals', JSON.stringify(withdrawals));
+            alert('Withdrawal request ' + newStatus.toLowerCase() + '.');
+            renderAdminTables();
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('cc_current_phone');
+            document.getElementById('dashboardScreen').classList.add('hidden');
+            document.getElementById('authScreen').classList.remove('hidden');
+            document.getElementById('loginUser').value = '';
+            document.getElementById('loginPass').value = '';
+        }
+    </script>
+</body>
+</html>
